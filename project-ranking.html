@@ -1,4 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>University Ranking Analysis | Fazilat Kholmirzayeva</title><link rel="stylesheet" href="style.css"></head><body><header><strong>Fazilat Kholmirzayeva</strong><nav><a href="index.html" >Home</a><a href="about.html" >About Me</a><a href="projects.html" aria-current="page">Projects</a><a href="skills.html" >Skills</a><a href="cv.html" >CV</a><a href="contact.html" >Contact</a></nav></header><main><article>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fazilat Kholmirzayeva | Data Science Portfolio</title><style>
+:root{--bg:#faf8f5;--card:#fff;--text:#1f2430;--muted:#5d6475;--accent:#5b4bdb;--accent2:#e8e5ff;--line:#e4e0d8;--warn:#fff4d6;--warnb:#d9a400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161d;--card:#1d2029;--text:#eceef4;--muted:#a3a9ba;--accent:#9c92ff;--accent2:#2a2748;--line:#2e323f;--warn:#3a3320;--warnb:#b58f00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161d;--card:#1d2029;--text:#eceef4;--muted:#a3a9ba;--accent:#9c92ff;--accent2:#2a2748;--line:#2e323f;--warn:#3a3320;--warnb:#b58f00;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .in{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+nav b{margin-right:auto;font-size:17px}
+nav a{color:var(--text);font-size:15px}
+section{max-width:980px;margin:0 auto;padding:60px 20px 8px}
+h1{font-size:clamp(30px,6vw,50px);line-height:1.12;margin:0 0 12px}
+h2{font-size:28px;margin:0 0 22px}
+h2::after{content:"";display:block;width:46px;height:4px;background:var(--accent);border-radius:2px;margin-top:8px}
+h3.q{margin:26px 0 4px;font-size:18px;color:var(--accent)}
+.stage{position:relative;min-height:min(86vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .inner{position:relative;max-width:980px;margin:0 auto;padding:80px 20px;width:100%;pointer-events:none}
+.stage .inner .btns,.stage .inner a{pointer-events:auto}
+.stage h1,.stage .lead{text-shadow:0 0 18px var(--bg),0 0 8px var(--bg),0 0 3px var(--bg)}
+.pal{position:absolute;right:16px;bottom:16px;z-index:2;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.filters{display:flex;gap:8px;margin:-6px 0 18px}
+.f{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer}
+.f.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:16px}
+.lead{font-size:19px;color:var(--muted);max-width:680px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:11px 20px;border-radius:10px;font-weight:600;border:1px solid var(--accent);display:inline-block}
+.btn.p{background:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;opacity:.88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--accent2);color:var(--accent);padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.links{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.note{color:var(--muted);font-size:14px}
+.todo{background:var(--warn);border:1px dashed var(--warnb);border-radius:8px;padding:8px 12px;font-size:14px}
+.plot{border:2px dashed var(--line);border-radius:12px;padding:46px 16px;text-align:center;color:var(--muted);margin-top:8px}
+.pv p,.pv li{max-width:760px}
+footer{max-width:980px;margin:56px auto 0;padding:24px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+.stage .inner{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:center}.portrait{width:100%;max-height:420px;object-fit:cover;object-position:center 70%;border-radius:16px;box-shadow:0 10px 35px #0002}.project-thumb{width:100%;height:100px;background:var(--accent2);border-radius:8px;display:grid;place-items:center;font-size:32px;color:var(--accent)}@media(max-width:650px){.stage .inner{grid-template-columns:1fr;padding:40px 20px}.portrait{max-width:260px}}</style></head><body><nav><div class="in"><b>Fazilat K.</b><a href="index.html">Home</a><a href="about.html">About Me</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></div></nav><section>
 <a href="projects.html">← All projects</a>
 <h1>University Ranking Analysis</h1>
 <p class="note">Team On Jeti: Zhanar Muratova, Akmeiir Amirseit, Feruza Shamshimetova and Fazilat Kholmirzayeva. My part: exploratory analysis and hypothesis testing.</p>
@@ -11,4 +60,4 @@
 <h3 class="q">What I learned</h3><p><span class="todo">add 1 or 2 sentences in your own words</span></p>
 <h3 class="q">Code, data and reports</h3>
 <div class="links" style="display:flex;gap:16px;flex-wrap:wrap;font-weight:600"><a href="https://github.com/fazilattkh/university_rating" target="_blank" rel="noopener">Analysis code</a><a href="https://github.com/fazilattkh/scraping" target="_blank" rel="noopener">Scraping code</a><a href="https://github.com/fazilattkh/university_rating/blob/main/universities_presentation.pdf" target="_blank" rel="noopener">Presentation</a><a href="https://github.com/fazilattkh/university_rating/blob/main/onjeti_report%20(1).pdf" target="_blank" rel="noopener">Report</a></div>
-</article></main><footer>© 2026 Fazilat Kholmirzayeva</footer></body></html>
+</section><footer>© 2026 Fazilat Kholmirzayeva</footer><script></script></body></html>
