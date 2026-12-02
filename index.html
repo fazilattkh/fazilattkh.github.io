@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fazilat Kholmirzayeva | Data Science Portfolio</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--text:#1f2430;--muted:#5d6475;--accent:#5b4bdb;--accent2:#e8e5ff;--line:#e4e0d8;--warn:#fff4d6;--warnb:#d9a400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161d;--card:#1d2029;--text:#eceef4;--muted:#a3a9ba;--accent:#9c92ff;--accent2:#2a2748;--line:#2e323f;--warn:#3a3320;--warnb:#b58f00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161d;--card:#1d2029;--text:#eceef4;--muted:#a3a9ba;--accent:#9c92ff;--accent2:#2a2748;--line:#2e323f;--warn:#3a3320;--warnb:#b58f00;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .in{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+nav b{margin-right:auto;font-size:17px}
+nav a{color:var(--text);font-size:15px}
+section{max-width:980px;margin:0 auto;padding:60px 20px 8px}
+h1{font-size:clamp(30px,6vw,50px);line-height:1.12;margin:0 0 12px}
+h2{font-size:28px;margin:0 0 22px}
+h2::after{content:"";display:block;width:46px;height:4px;background:var(--accent);border-radius:2px;margin-top:8px}
+h3.q{margin:26px 0 4px;font-size:18px;color:var(--accent)}
+.stage{position:relative;min-height:min(86vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .inner{position:relative;max-width:980px;margin:0 auto;padding:80px 20px;width:100%;pointer-events:none}
+.stage .inner .btns,.stage .inner a{pointer-events:auto}
+.stage h1,.stage .lead{text-shadow:0 0 18px var(--bg),0 0 8px var(--bg),0 0 3px var(--bg)}
+.pal{position:absolute;right:16px;bottom:16px;z-index:2;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.filters{display:flex;gap:8px;margin:-6px 0 18px}
+.f{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer}
+.f.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:16px}
+.lead{font-size:19px;color:var(--muted);max-width:680px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:11px 20px;border-radius:10px;font-weight:600;border:1px solid var(--accent);display:inline-block}
+.btn.p{background:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;opacity:.88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--accent2);color:var(--accent);padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.links{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.note{color:var(--muted);font-size:14px}
+.todo{background:var(--warn);border:1px dashed var(--warnb);border-radius:8px;padding:8px 12px;font-size:14px}
+.plot{border:2px dashed var(--line);border-radius:12px;padding:46px 16px;text-align:center;color:var(--muted);margin-top:8px}
+.pv p,.pv li{max-width:760px}
+footer{max-width:980px;margin:56px auto 0;padding:24px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Fazilat K.</b><a href="#home">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
+
+<div id="main">
+<header class="stage" id="home"><canvas id="flow"></canvas><button class="pal" id="pal" type="button">Change colors</button>
+<div class="inner">
+<span class="tag">Data Science Portfolio</span>
+<h1>Fazilat Kholmirzayeva</h1>
+<p class="lead">I am a third-year student of Statistics and Data Science at SDU University in Kazakhstan. I enjoy the whole path from collecting data to testing ideas with statistics and building prediction models. I am looking for an internship where I can work with real data and learn from a team.</p>
+<div class="btns">
+<a class="btn p" href="#projects">View projects</a>
+<a class="btn" href="https://github.com/fazilattkh" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/fazilat-kholmirzayeva-991a98401/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div></header>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="grid">
+<div class="card"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">Git and GitHub</span></div></div>
+<div class="card"><h3>Getting data</h3><div class="chips"><span class="chip">Web scraping</span><span class="chip">Selenium</span><span class="chip">BeautifulSoup</span></div></div>
+<div class="card"><h3>Statistics</h3><div class="chips"><span class="chip">Hypothesis testing</span><span class="chip">ANOVA</span><span class="chip">Tukey’s HSD</span><span class="chip">Welch’s t-test</span><span class="chip">Bayesian methods</span></div></div>
+<div class="card"><h3>Modeling</h3><div class="chips"><span class="chip">Random forest</span><span class="chip">Logistic regression</span><span class="chip">Lasso</span><span class="chip">scikit-learn</span></div></div>
+<div class="card"><h3>Analysis</h3><div class="chips"><span class="chip">Data cleaning</span><span class="chip">Exploratory analysis</span><span class="chip">Outlier detection</span><span class="chip">Data visualization</span></div></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="filters"><button class="f on" type="button" data-f="all">All</button><button class="f" type="button" data-f="Python">Python</button><button class="f" type="button" data-f="R">R</button></div>
+<div class="grid" id="plist">
+<div class="card" data-l="Python"><h3>1. University Ranking Analysis</h3><p>Which department features explain a high place in the Shanghai ranking for Mathematics and Statistics?</p><div class="links"><a href="#project-ranking">Read more</a><a href="https://github.com/fazilattkh/university_rating" target="_blank" rel="noopener">Code</a></div></div>
+<div class="card" data-l="Python"><h3>2. Glaze of Glory: Recipes</h3><p>What do people like in more than 10,000 online recipes, and what makes a recipe popular?</p><div class="links"><a href="#project-recipes">Read more</a><a href="https://github.com/fazilattkh/Glaze-of-Glory" target="_blank" rel="noopener">Code</a></div></div>
+<div class="card" data-l="R"><h3>3. Poker: Talent or Capital?</h3><p>Can high skill protect a poker player with little money from going bankrupt?</p><div class="links"><a href="#project-poker">Read more</a></div></div>
+<div class="card" data-l="Python"><h3>4. Credit Card Default</h3><p>Which customer details help predict who will not pay their credit card bill?</p><div class="links"><a href="#project-credit">Read more</a></div></div>
+</div>
+</section>
+
+<section id="achievements">
+<h2>Achievements and certificates</h2>
+<div class="grid">
+<div class="card"><h3>Education</h3><p>B.Sc. in Statistics and Data Science, SDU University, third year.</p></div>
+<div class="card"><h3>Certificates</h3><p>Coursera: <span class="todo">add certificate name and year</span></p><p>Other certificates: <span class="todo">add names</span></p></div>
+<div class="card"><h3>Work experience</h3><p>No full-time work yet. My experience comes from the team data projects above.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="grid">
+<div class="card"><h3>Email</h3><div class="links"><a href="mailto:240183047@sdu.edu.kz">240183047@sdu.edu.kz</a></div></div>
+<div class="card"><h3>LinkedIn</h3><div class="links"><a href="https://www.linkedin.com/in/fazilat-kholmirzayeva-991a98401/" target="_blank" rel="noopener">fazilat-kholmirzayeva</a></div></div>
+<div class="card"><h3>GitHub</h3><div class="links"><a href="https://github.com/fazilattkh" target="_blank" rel="noopener">github.com/fazilattkh</a></div></div>
+</div>
+</section>
+</div>
+
+<div class="pv" id="project-ranking" hidden><section>
+<a href="#projects">← All projects</a>
+<h1>University Ranking Analysis</h1>
+<p class="note">Team On Jeti: Zhanar Muratova, Akmeiir Amirseit, Feruza Shamshimetova and Fazilat Kholmirzayeva. My part: exploratory analysis and hypothesis testing.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">ANOVA</span><span class="chip">Random forest</span></div>
+<h3 class="q">Question</h3><p>Which features of a university explain a high place in the Shanghai ranking (the Academic Ranking of World Universities) for Mathematics and Statistics? Do the two subjects have different profiles?</p>
+<h3 class="q">Data</h3><p>Collected by web scraping from the Shanghai Ranking website: about 7,000 records from the main ranking table and about 3,000 university profiles, for the years 2021 to 2025. <span class="todo">add: what one row is and the number of variables</span></p>
+<h3 class="q">Method</h3><p>We removed duplicates, made university names consistent across years and removed extreme values using z-scores. I compared research impact between world regions with ANOVA, Tukey’s HSD and Welch’s t-test, which are standard tests for comparing group averages. A random forest model then tried to tell Mathematics from Statistics departments.</p>
+<h3 class="q">Main result</h3><p>The random forest told the two subjects apart with more than 90% accuracy, and research impact was the most important feature (importance score 0.33). Mathematics departments follow a more traditional profile, while Statistics departments vary more in research impact. We also found a change in ranking methods around 2023 and 2024 that favored research-heavy universities.</p>
+<div class="plot">Key plot: add an image here, for example the feature importance chart</div>
+<h3 class="q">What I learned</h3><p><span class="todo">add 1 or 2 sentences in your own words</span></p>
+<h3 class="q">Code, data and reports</h3>
+<div class="links" style="display:flex;gap:16px;flex-wrap:wrap;font-weight:600"><a href="https://github.com/fazilattkh/university_rating" target="_blank" rel="noopener">Analysis code</a><a href="https://github.com/fazilattkh/scraping" target="_blank" rel="noopener">Scraping code</a><a href="https://github.com/fazilattkh/university_rating/blob/main/universities_presentation.pdf" target="_blank" rel="noopener">Presentation</a><a href="https://github.com/fazilattkh/university_rating/blob/main/onjeti_report%20(1).pdf" target="_blank" rel="noopener">Report</a></div>
+</section></div>
+
+<div class="pv" id="project-recipes" hidden><section>
+<a href="#projects">← All projects</a>
+<h1>Glaze of Glory: Recipe Analysis</h1>
+<p class="note">Team project. <span class="todo">add teammate names and your part</span></p>
+<div class="chips"><span class="chip">Python</span><span class="chip">Web scraping</span><span class="chip">Statistical tests</span><span class="chip">Machine learning</span></div>
+<h3 class="q">Question</h3><p>What do users like in online recipes, what patterns appear in nutrition, and what makes a recipe popular?</p>
+<h3 class="q">Data</h3><p>More than 10,000 recipes scraped from the website eda.rambler.ru. <span class="todo">add: what one row is and the number of variables</span></p>
+<h3 class="q">Method</h3><p>Exploratory analysis, statistical tests and machine learning models, plus a semantic search that finds recipes by meaning and not only by exact words. <span class="todo">add which tests and models you used and why</span></p>
+<h3 class="q">Main result</h3><p><span class="todo">add 2 or 3 sentences with the answer</span></p>
+<div class="plot">Key plot: add an image here</div>
+<h3 class="q">What I learned</h3><p><span class="todo">add 1 or 2 sentences</span></p>
+<h3 class="q">Code and data</h3>
+<div style="font-weight:600"><a href="https://github.com/fazilattkh/Glaze-of-Glory" target="_blank" rel="noopener">GitHub repository</a></div>
+</section></div>
+
+<div class="pv" id="project-poker" hidden><section>
+<a href="#projects">← All projects</a>
+<h1>Talent or Capital? A Bayesian Look at Poker Ruin</h1>
+<p class="note">Group project of five with Ulkhan, Aisana, Arman and Beksultan, for the Bayesian Statistics course.</p>
+<div class="chips"><span class="chip">R</span><span class="chip">Bayesian statistics</span></div>
+<h3 class="q">Question</h3><p>Can a high level of skill protect a poker player who has little money? And which lowers the risk of going bankrupt more: a big bankroll or high skill?</p>
+<h3 class="q">Data</h3><p>The Kaggle dataset “poker-tournament-survivorship” by sergionefedov. We took a random sample of 5,000 players from the 45,000 rows. <span class="todo">confirm what one row is and the number of variables</span></p>
+<h3 class="q">Method</h3><p>Bayesian analysis with a Beta-Binomial model, which estimates the chance of bankruptcy and shows how sure we are about it. We compared the top and bottom quarter of players by skill and by starting bankroll.</p>
+<h3 class="q">Main result</h3><p><span class="todo">add 2 or 3 sentences with the answer</span></p>
+<div class="plot">Key plot: add an image here, for example ruin rate by skill and bankroll</div>
+<h3 class="q">What I learned</h3><p><span class="todo">add 1 or 2 sentences</span></p>
+<h3 class="q">Code and data</h3>
+<p><span class="todo">add GitHub link to Bayes_Project.R and poker_5k.csv, plus the Kaggle link</span></p>
+</section></div>
+
+<div class="pv" id="project-credit" hidden><section>
+<a href="#projects">← All projects</a>
+<h1>Credit Card Default Prediction</h1>
+<p class="note">Team project for the Modern Regression Analysis course. <span class="todo">add teammate names</span></p>
+<div class="chips"><span class="chip">Python</span><span class="chip">Logistic regression</span><span class="chip">Lasso</span></div>
+<h3 class="q">Question</h3><p>Which details about a bank customer help predict that the customer will not pay the next credit card bill?</p>
+<h3 class="q">Data</h3><p>The “Default of Credit Card Clients” dataset from the UCI Machine Learning Repository (Taiwan). One row is one customer. <span class="todo">add the number of rows and variables you used</span></p>
+<h3 class="q">Method</h3><p>I split the data into training, validation and test parts. Lasso regression, which shrinks the weakest variables to zero, picked the most useful columns. Then a logistic regression model, which predicts a yes or no outcome, used them to predict default.</p>
+<h3 class="q">Main result</h3><p><span class="todo">add 2 or 3 sentences with the answer</span></p>
+<div class="plot">Key plot: add an image here</div>
+<h3 class="q">What I learned</h3><p><span class="todo">add 1 or 2 sentences</span></p>
+<h3 class="q">Code and data</h3>
+<p><span class="todo">add GitHub link to the notebook</span></p>
+</section></div>
+
+<footer>© 2026 Fazilat Kholmirzayeva</footer>
+
+<script>
+function route(){
+var h=location.hash.slice(1);
+var isP=h.indexOf('project-')===0;
+document.getElementById('main').hidden=isP;
+document.querySelectorAll('.pv').forEach(function(e){e.hidden=e.id!==h});
+if(isP){window.scrollTo(0,0)}
+else if(h){var t=document.getElementById(h);if(t){t.scrollIntoView()}}
+}
+window.addEventListener('hashchange',route);
+route();
+
+var cv=document.getElementById('flow'),cx=cv.getContext('2d');
+var W=0,H=0,ps=[],tt=0,run=false,pi=0,mouse={x:-999,y:-999};
+var pals=[[190,320],[0,60],[140,230],[250,350]];
+var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var dm=window.matchMedia('(prefers-color-scheme: dark)');
+function bg(){return getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
+function mk(){return {x:Math.random()*W,y:Math.random()*H,a:Math.random()*250}}
+function ang(x,y){var s=0.0035;return (Math.sin(x*s+tt)+Math.cos(y*s*1.3-tt*0.7)+Math.sin((x+y)*s*0.6+tt*0.5))*Math.PI*0.9}
+function frame(){
+cx.globalAlpha=0.07;cx.fillStyle=bg();cx.fillRect(0,0,W,H);cx.globalAlpha=0.85;
+tt+=0.0012;
+var p0=pals[pi][0],p1=pals[pi][1],light=dm.matches?66:44;
+for(var i=0;i<ps.length;i++){
+var p=ps[i],a=ang(p.x,p.y),vx=Math.cos(a)*1.1,vy=Math.sin(a)*1.1;
+var dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d<120&&d>0){var f=(1-d/120)*4;vx+=dx/d*f;vy+=dy/d*f}
+var ox=p.x,oy=p.y;p.x+=vx;p.y+=vy;p.a++;
+cx.strokeStyle='hsl('+(p0+(p1-p0)*(Math.sin(a)+1)/2)+',70%,'+light+'%)';
+cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p.x,p.y);cx.stroke();
+if(p.a>300||p.x<0||p.x>W||p.y<0||p.y>H){ps[i]=mk()}
+}
+}
+function step(){if(!run)return;frame();requestAnimationFrame(step)}
+function size(){
+var r=cv.parentNode.getBoundingClientRect();
+if(r.width<1)return;
+var d=Math.min(window.devicePixelRatio||1,2);
+W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+cx.globalAlpha=1;cx.fillStyle=bg();cx.fillRect(0,0,W,H);
+ps=[];var n=Math.round(Math.min(2200,W*H/600));
+for(var i=0;i<n;i++){ps.push(mk())}
+if(still){for(var k=0;k<160;k++){frame()}}
+}
+var stage=document.getElementById('home');
+new IntersectionObserver(function(e){
+var v=e[0].isIntersecting;
+if(v){var r=cv.parentNode.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1){size()}
+if(!run&&!still){run=true;step()}}
+else{run=false}
+}).observe(stage);
+window.addEventListener('resize',size);
+dm.addEventListener('change',size);
+stage.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+stage.addEventListener('pointerleave',function(){mouse.x=-999;mouse.y=-999});
+document.getElementById('pal').addEventListener('click',function(){pi=(pi+1)%pals.length});
+document.querySelectorAll('.f').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');
+var f=b.getAttribute('data-f');
+document.querySelectorAll('#plist .card').forEach(function(c){c.hidden=f!=='all'&&c.getAttribute('data-l')!==f});
+});
+});
+</script>
+</body>
+</html>
